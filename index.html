@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Alfa Mais Digital – Abrindo o WhatsApp</title>
+<style>
+  body{margin:0;background:#0b1730;color:#fff;font-family:Arial,Helvetica,sans-serif}
+  .w{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+  .s{width:40px;height:40px;border:4px solid rgba(255,255,255,.2);border-top-color:#25d366;border-radius:50%;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  a{background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;font-size:17px}
+  small{opacity:.7}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="s"></div>
+  <p>Abrindo o WhatsApp da Alfa Mais Digital…</p>
+  <a id="btn" href="#">Abrir WhatsApp</a>
+  <small>Se não abrir sozinho, toque no botão.</small>
+</div>
+<script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyeMuwurddFfzCyCB0THpc3p9btwO12QXhHOGPFoTr0kENFC1FJKgFI7r7ywYeS1ql14w/exec';
+  var FONE = '5521967953476';
+  var MSG = 'Olá! Vi a promoção da fechadura Intelbras FD 1000 com olho mágico e instalação por R$ 699,99.';
+
+  var q = new URLSearchParams(location.search);
+  var a = new Uint8Array(4); crypto.getRandomValues(a);
+  var codigo = 'FD-' + Array.prototype.map.call(a, function(b){ return ('0'+b.toString(16)).slice(-2); }).join('').toUpperCase();
+  var agora = Date.now(), fbclid = q.get('fbclid') || '';
+  var dados = {
+    codigo: codigo, fbclid: fbclid, fbc: fbclid ? 'fb.1.' + agora + '.' + fbclid : '',
+    utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
+    utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '', utm_term: q.get('utm_term') || '',
+    dispositivo: /Mobi/i.test(navigator.userAgent) ? 'celular' : 'computador',
+    user_agent: navigator.userAgent, referrer: document.referrer || '', ts: agora
+  };
+  try { navigator.sendBeacon(ENDPOINT, JSON.stringify(dados)); }
+  catch(e){ try { fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: JSON.stringify(dados), keepalive:true}); } catch(_){} }
+
+  var url = 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(MSG + '\n\nCódigo: ' + codigo);
+  document.getElementById('btn').href = url;
+  setTimeout(function(){ location.replace(url); }, 250);
+})();
+</script>
+</body>
+</html>
